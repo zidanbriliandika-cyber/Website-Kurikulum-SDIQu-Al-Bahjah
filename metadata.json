@@ -1,0 +1,8 @@
+{
+  "name": "SIM Kurikulum SDIQu Al-Bahjah Cirebon",
+  "description": "Sistem Informasi Manajemen Bidang Kurikulum SDS Islam Qurani Al-Bahjah Cirebon Tahun Pelajaran 2026/2027 - Yayasan Al-Bahjah Cabang Cirebon 1.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

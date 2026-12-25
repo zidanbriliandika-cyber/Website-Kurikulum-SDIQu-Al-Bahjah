@@ -1,0 +1,598 @@
+{
+  "entities": {
+    "UserAccount": {
+      "title": "UserAccount",
+      "description": "Profil akun pengguna SIM Kurikulum dan peran RBAC (tanpa PII).",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "role": { "type": "string", "enum": ["Administrator", "Kepala Sekolah", "Waka Kurikulum", "Guru"] },
+        "teacherId": { "type": "string", "maxLength": 128 },
+        "assignedClasses": { "type": "array" },
+        "isActive": { "type": "boolean" },
+        "emailVerifiedStatus": { "type": "boolean" },
+        "authProvider": { "type": "string", "maxLength": 64 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "role", "isActive", "createdAt", "updatedAt"]
+    },
+    "UserPrivateInfo": {
+      "title": "UserPrivateInfo",
+      "description": "Informasi PII terisolasi milik pengguna.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "maxLength": 160 },
+        "phone": { "type": "string", "maxLength": 32 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "updatedAt"]
+    },
+    "Teacher": {
+      "title": "Teacher",
+      "description": "Data pendidik, biodata kepegawaian, dan kelengkapan berkas administrasi guru.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "nipDemo": { "type": "string", "maxLength": 40 },
+        "nama": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "jenisKelamin": { "type": "string", "enum": ["L", "P"] },
+        "alamat": { "type": "string", "maxLength": 240 },
+        "nomorTelepon": { "type": "string", "maxLength": 40 },
+        "email": { "type": "string", "maxLength": 160 },
+        "jabatan": { "type": "string", "maxLength": 80 },
+        "tugasTambahan": { "type": "string", "maxLength": 120 },
+        "mapelUtama": { "type": "string", "maxLength": 80 },
+        "kelasAmpu": { "type": "string", "maxLength": 80 },
+        "statusKepegawaian": { "type": "string", "enum": ["Tetap Yayasan", "Kontrak", "Tahfidz"] },
+        "statusAktif": { "type": "boolean" },
+        "kelengkapanBerkas": { "type": "number" },
+        "berkasWajib": { "type": "object" },
+        "isDemo": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "nipDemo", "nama", "jabatan", "mapelUtama", "kelasAmpu", "statusKepegawaian", "kelengkapanBerkas", "berkasWajib", "isDemo", "createdAt", "updatedAt"]
+    },
+    "Student": {
+      "title": "Student",
+      "description": "Data identitas santri beserta wali dan biodata (dilindungi, non-publik).",
+      "type": "object",
+      "properties": {
+        "nisDemo": { "type": "string", "maxLength": 40 },
+        "nisnDemo": { "type": "string", "maxLength": 40 },
+        "namaSantri": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "classId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "kelasNama": { "type": "string", "maxLength": 40 },
+        "jenisKelamin": { "type": "string", "enum": ["L", "P"] },
+        "tempatLahir": { "type": "string", "maxLength": 80 },
+        "tanggalLahir": { "type": "string", "maxLength": 32 },
+        "alamat": { "type": "string", "maxLength": 240 },
+        "namaOrtu": { "type": "string", "maxLength": 120 },
+        "pekerjaanOrtu": { "type": "string", "maxLength": 80 },
+        "kontakOrtu": { "type": "string", "maxLength": 40 },
+        "waliKelasUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "statusAktif": { "type": "boolean" },
+        "isDemo": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["nisDemo", "namaSantri", "classId", "kelasNama", "jenisKelamin", "waliKelasUid", "statusAktif", "isDemo", "createdAt", "updatedAt"]
+    },
+    "SchoolClass": {
+      "title": "SchoolClass",
+      "description": "Rombongan belajar kelas 1-6 dan status arsip kelas.",
+      "type": "object",
+      "properties": {
+        "namaKelas": { "type": "string", "maxLength": 40 },
+        "tingkat": { "type": "number" },
+        "rombel": { "type": "string", "maxLength": 16 },
+        "waliKelasUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "waliKelasNama": { "type": "string", "maxLength": 120 },
+        "tahunAjaranId": { "type": "string", "maxLength": 64 },
+        "tahunPelajaran": { "type": "string", "maxLength": 32 },
+        "kapasitas": { "type": "number" },
+        "statusKelas": { "type": "string", "enum": ["Aktif", "Arsip"] },
+        "isDemo": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["namaKelas", "tingkat", "rombel", "waliKelasUid", "waliKelasNama", "tahunAjaranId", "kapasitas", "isDemo", "createdAt", "updatedAt"]
+    },
+    "Subject": {
+      "title": "Subject",
+      "description": "Mata pelajaran intrakurikuler dan muatan Qurani.",
+      "type": "object",
+      "properties": {
+        "kodeMapel": { "type": "string", "maxLength": 32 },
+        "namaMapel": { "type": "string", "maxLength": 100 },
+        "kategori": { "type": "string", "enum": ["Qurani", "Umum", "Adab"] },
+        "kkm": { "type": "number" },
+        "isDemo": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["kodeMapel", "namaMapel", "kategori", "kkm", "isDemo", "createdAt", "updatedAt"]
+    },
+    "AcademicYear": {
+      "title": "AcademicYear",
+      "description": "Periode tahun pelajaran aktif.",
+      "type": "object",
+      "properties": {
+        "tahunPelajaran": { "type": "string", "maxLength": 32 },
+        "semester": { "type": "string", "enum": ["Ganjil", "Genap"] },
+        "isActive": { "type": "boolean" },
+        "isDemo": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["tahunPelajaran", "semester", "isActive", "isDemo", "createdAt", "updatedAt"]
+    },
+    "DailyJournal": {
+      "title": "DailyJournal",
+      "description": "Jurnal harian pembelajaran guru beserta kegiatan, kendala, tindak lanjut, metode, media, dan proyek.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "tanggal": { "type": "string", "maxLength": 32 },
+        "classId": { "type": "string", "maxLength": 128 },
+        "kelas": { "type": "string", "maxLength": 40 },
+        "mapel": { "type": "string", "maxLength": 80 },
+        "guru": { "type": "string", "maxLength": 120 },
+        "jamKe": { "type": "string", "maxLength": 24 },
+        "materiPokok": { "type": "string", "minLength": 3, "maxLength": 240 },
+        "kegiatanPembelajaran": { "type": "string", "maxLength": 600 },
+        "metode": { "type": "string", "maxLength": 160 },
+        "mediaPembelajaran": { "type": "string", "maxLength": 160 },
+        "project": { "type": "string", "maxLength": 200 },
+        "kendala": { "type": "string", "maxLength": 400 },
+        "tindakLanjut": { "type": "string", "maxLength": 400 },
+        "hadir": { "type": "number" },
+        "izin": { "type": "number" },
+        "sakit": { "type": "number" },
+        "alpha": { "type": "number" },
+        "status": { "type": "string", "enum": ["Menunggu Verifikasi", "Terverifikasi", "Perlu Revisi"] },
+        "catatan": { "type": "string", "maxLength": 400 },
+        "verifiedByUid": { "type": "string", "maxLength": 128 },
+        "isDemo": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "tanggal", "kelas", "mapel", "guru", "jamKe", "materiPokok", "metode", "mediaPembelajaran", "project", "hadir", "izin", "sakit", "alpha", "status", "isDemo", "createdAt", "updatedAt"]
+    },
+    "AttendanceSession": {
+      "title": "AttendanceSession",
+      "description": "Sesi absensi harian per kelas dan mata pelajaran.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "tanggal": { "type": "string", "maxLength": 32 },
+        "classId": { "type": "string", "maxLength": 128 },
+        "kelas": { "type": "string", "maxLength": 40 },
+        "mapel": { "type": "string", "maxLength": 80 },
+        "waliKelas": { "type": "string", "maxLength": 120 },
+        "totalHadir": { "type": "number" },
+        "totalIzin": { "type": "number" },
+        "totalSakit": { "type": "number" },
+        "totalAlpha": { "type": "number" },
+        "status": { "type": "string", "enum": ["Terbuka", "Terkunci"] },
+        "isDemo": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "tanggal", "kelas", "waliKelas", "totalHadir", "totalIzin", "totalSakit", "totalAlpha", "status", "isDemo", "createdAt", "updatedAt"]
+    },
+    "AttendanceRecord": {
+      "title": "AttendanceRecord",
+      "description": "Catatan presensi individual santri dan riwayat perubahan status.",
+      "type": "object",
+      "properties": {
+        "sessionId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "tanggal": { "type": "string", "maxLength": 32 },
+        "nisDemo": { "type": "string", "maxLength": 40 },
+        "namaSantri": { "type": "string", "maxLength": 120 },
+        "kelas": { "type": "string", "maxLength": 40 },
+        "mapel": { "type": "string", "maxLength": 80 },
+        "jenisKelamin": { "type": "string", "enum": ["L", "P"] },
+        "status": { "type": "string", "enum": ["Hadir", "Sakit", "Izin", "Alpha"] },
+        "keterangan": { "type": "string", "maxLength": 240 },
+        "waliKelas": { "type": "string", "maxLength": 120 },
+        "changeHistory": { "type": "array" },
+        "isDemo": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["sessionId", "ownerUid", "tanggal", "nisDemo", "namaSantri", "kelas", "jenisKelamin", "status", "waliKelas", "isDemo", "createdAt", "updatedAt"]
+    },
+    "Assessment": {
+      "title": "Assessment",
+      "description": "Instrumen evaluasi belajar santri.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "judul": { "type": "string", "maxLength": 160 },
+        "jenis": { "type": "string", "enum": ["Formatif", "STS", "SAS", "Tahfidz"] },
+        "kelas": { "type": "string", "maxLength": 40 },
+        "mapel": { "type": "string", "maxLength": 80 },
+        "tanggal": { "type": "string", "maxLength": 32 },
+        "kkm": { "type": "number" },
+        "status": { "type": "string", "enum": ["Draf", "Final"] },
+        "isDemo": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "judul", "jenis", "kelas", "mapel", "tanggal", "kkm", "status", "isDemo", "createdAt", "updatedAt"]
+    },
+    "GradeRecord": {
+      "title": "GradeRecord",
+      "description": "Nilai akademik (Harian, Tugas, PTS, PAS) dan Tahfidz santri (dilindungi).",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "assessmentId": { "type": "string", "maxLength": 128 },
+        "nisDemo": { "type": "string", "maxLength": 40 },
+        "namaSantri": { "type": "string", "maxLength": 120 },
+        "kelas": { "type": "string", "maxLength": 40 },
+        "mapel": { "type": "string", "maxLength": 80 },
+        "formatif": { "type": "number" },
+        "tugas": { "type": "number" },
+        "sts": { "type": "number" },
+        "sas": { "type": "number" },
+        "tahfidz": { "type": "number" },
+        "nilaiAkhir": { "type": "number" },
+        "predikat": { "type": "string", "enum": ["A", "B", "C", "D"] },
+        "semester": { "type": "string", "maxLength": 40 },
+        "guru": { "type": "string", "maxLength": 120 },
+        "status": { "type": "string", "enum": ["Draf", "Terkunci"] },
+        "isDemo": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "nisDemo", "namaSantri", "kelas", "mapel", "formatif", "sts", "sas", "tahfidz", "nilaiAkhir", "predikat", "semester", "guru", "status", "isDemo", "createdAt", "updatedAt"]
+    },
+    "Schedule": {
+      "title": "Schedule",
+      "description": "Jadwal pelajaran mingguan kelas beserta info guru pengganti.",
+      "type": "object",
+      "properties": {
+        "hari": { "type": "string", "enum": ["Senin", "Selasa", "Rabu", "Kamis", "Jumat"] },
+        "jamKe": { "type": "string", "maxLength": 24 },
+        "waktu": { "type": "string", "maxLength": 40 },
+        "kelas": { "type": "string", "maxLength": 40 },
+        "mapel": { "type": "string", "maxLength": 80 },
+        "guru": { "type": "string", "maxLength": 120 },
+        "teacherUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "guruPengganti": { "type": "string", "maxLength": 120 },
+        "catatanJadwal": { "type": "string", "maxLength": 240 },
+        "ruang": { "type": "string", "maxLength": 40 },
+        "isDemo": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["hari", "jamKe", "waktu", "kelas", "mapel", "guru", "teacherUid", "ruang", "isDemo", "createdAt", "updatedAt"]
+    },
+    "LearningDocument": {
+      "title": "LearningDocument",
+      "description": "Dokumen administrasi pembelajaran beserta catatan verifikator.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "kode": { "type": "string", "maxLength": 40 },
+        "judul": { "type": "string", "maxLength": 180 },
+        "jenis": { "type": "string", "enum": ["ATP", "Modul Ajar", "Prota", "Promes", "KKTP", "Silabus Tahfidz"] },
+        "kelas": { "type": "string", "maxLength": 40 },
+        "mapel": { "type": "string", "maxLength": 80 },
+        "guru": { "type": "string", "maxLength": 120 },
+        "tahunAjaran": { "type": "string", "maxLength": 32 },
+        "diunggah": { "type": "string", "maxLength": 32 },
+        "ukuran": { "type": "string", "maxLength": 24 },
+        "status": { "type": "string", "enum": ["Disetujui", "Menunggu Verifikasi", "Perlu Revisi", "Belum Unggah"] },
+        "catatanVerifikator": { "type": "string", "maxLength": 400 },
+        "isDemo": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "kode", "judul", "jenis", "kelas", "mapel", "guru", "diunggah", "ukuran", "status", "isDemo", "createdAt", "updatedAt"]
+    },
+    "CurriculumProgram": {
+      "title": "CurriculumProgram",
+      "description": "Program kerja dan pengembangan kurikulum sekolah beserta frekuensi pelaksanaan.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "namaProgram": { "type": "string", "maxLength": 180 },
+        "kategori": { "type": "string", "enum": ["Intrakurikuler", "Program Qurani", "Kokurikuler", "Peningkatan Mutu"] },
+        "frekuensi": { "type": "string", "enum": ["Harian", "Mingguan", "Bulanan", "Tahunan"] },
+        "periode": { "type": "string", "maxLength": 64 },
+        "penanggungJawab": { "type": "string", "maxLength": 120 },
+        "targetCapaian": { "type": "string", "maxLength": 240 },
+        "progres": { "type": "number" },
+        "status": { "type": "string", "enum": ["Berjalan", "Perencanaan", "Selesai"] },
+        "isDemo": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "namaProgram", "kategori", "periode", "penanggungJawab", "targetCapaian", "progres", "status", "isDemo", "createdAt", "updatedAt"]
+    },
+    "MonitoringRecord": {
+      "title": "MonitoringRecord",
+      "description": "Catatan hasil supervisi, monitoring administrasi guru, dan status tindak lanjut.",
+      "type": "object",
+      "properties": {
+        "supervisorUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "teacherUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "guru": { "type": "string", "maxLength": 120 },
+        "kelas": { "type": "string", "maxLength": 40 },
+        "jurnalHarian": { "type": "number" },
+        "absensi": { "type": "number" },
+        "penilaian": { "type": "number" },
+        "perangkatAjar": { "type": "number" },
+        "rataRata": { "type": "number" },
+        "status": { "type": "string", "enum": ["Lengkap", "Dalam Proses", "Perlu Tindak Lanjut"] },
+        "tindakLanjutStatus": { "type": "string", "enum": ["Belum Ditindaklanjuti", "Dalam Pendampingan", "Tuntas"] },
+        "catatanSupervisor": { "type": "string", "maxLength": 400 },
+        "terakhirDiperbarui": { "type": "string", "maxLength": 32 },
+        "isDemo": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["supervisorUid", "teacherUid", "guru", "kelas", "jurnalHarian", "absensi", "penilaian", "perangkatAjar", "rataRata", "status", "catatanSupervisor", "terakhirDiperbarui", "isDemo", "createdAt", "updatedAt"]
+    },
+    "LearningModule": {
+      "title": "LearningModule",
+      "description": "Database modul ajar, LKPD, panduan tahfidz, dan bahan ajar.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "kodeModul": { "type": "string", "maxLength": 40 },
+        "judul": { "type": "string", "maxLength": 180 },
+        "kategori": { "type": "string", "enum": ["Modul Ajar", "LKPD", "Panduan Tahfidz", "Bahan Ajar"] },
+        "jenjangKelas": { "type": "string", "maxLength": 40 },
+        "mapel": { "type": "string", "maxLength": 80 },
+        "penyusun": { "type": "string", "maxLength": 120 },
+        "format": { "type": "string", "enum": ["PDF", "DOCX", "PPTX"] },
+        "tahun": { "type": "string", "maxLength": 24 },
+        "diunduh": { "type": "number" },
+        "ukuran": { "type": "string", "maxLength": 24 },
+        "isDemo": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "kodeModul", "judul", "jenjangKelas", "mapel", "penyusun", "format", "tahun", "diunduh", "ukuran", "isDemo", "createdAt", "updatedAt"]
+    },
+    "Grade6Student": {
+      "title": "Grade6Student",
+      "description": "Data pemantauan santri kelas 6 (dilindungi).",
+      "type": "object",
+      "properties": {
+        "waliKelasUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "nisDemo": { "type": "string", "maxLength": 40 },
+        "nisnDemo": { "type": "string", "maxLength": 40 },
+        "namaSantri": { "type": "string", "maxLength": 120 },
+        "rombel": { "type": "string", "enum": ["6A", "6B"] },
+        "pembimbingTahfidz": { "type": "string", "maxLength": 120 },
+        "targetJuz": { "type": "string", "maxLength": 32 },
+        "capaianJuz": { "type": "string", "maxLength": 32 },
+        "rataAkademik": { "type": "number" },
+        "tryOut1": { "type": "number" },
+        "tryOut2": { "type": "number" },
+        "kesiapanUjian": { "type": "string", "enum": ["Siap", "Pendampingan", "Perlu Bimbingan"] },
+        "statusBerkasIjazah": { "type": "string", "enum": ["Lengkap", "Proses Verifikasi"] },
+        "isDemo": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["waliKelasUid", "nisDemo", "nisnDemo", "namaSantri", "rombel", "pembimbingTahfidz", "targetJuz", "capaianJuz", "rataAkademik", "tryOut1", "tryOut2", "kesiapanUjian", "statusBerkasIjazah", "isDemo", "createdAt", "updatedAt"]
+    },
+    "UsResult": {
+      "title": "UsResult",
+      "description": "Hasil Ujian Sekolah santri kelas 6.",
+      "type": "object",
+      "properties": {
+        "waliKelasUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "nisDemo": { "type": "string", "maxLength": 40 },
+        "namaSantri": { "type": "string", "maxLength": 120 },
+        "rombel": { "type": "string", "enum": ["6A", "6B"] },
+        "mapel": { "type": "string", "maxLength": 80 },
+        "nilaiUs": { "type": "number" },
+        "predikat": { "type": "string", "enum": ["A", "B", "C", "D"] },
+        "statusLulus": { "type": "string", "enum": ["Lulus", "Perbaikan", "Proses"] },
+        "isDemo": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["waliKelasUid", "nisDemo", "namaSantri", "rombel", "mapel", "nilaiUs", "predikat", "statusLulus", "isDemo", "createdAt", "updatedAt"]
+    },
+    "TkaResult": {
+      "title": "TkaResult",
+      "description": "Hasil Tes Kemampuan Akademik / Try Out kelas 6.",
+      "type": "object",
+      "properties": {
+        "waliKelasUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "nisDemo": { "type": "string", "maxLength": 40 },
+        "namaSantri": { "type": "string", "maxLength": 120 },
+        "rombel": { "type": "string", "enum": ["6A", "6B"] },
+        "paketTka": { "type": "string", "maxLength": 64 },
+        "literasi": { "type": "number" },
+        "numerasi": { "type": "number" },
+        "sains": { "type": "number" },
+        "nilaiTotal": { "type": "number" },
+        "isDemo": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["waliKelasUid", "nisDemo", "namaSantri", "rombel", "paketTka", "literasi", "numerasi", "sains", "nilaiTotal", "isDemo", "createdAt", "updatedAt"]
+    },
+    "GraduateRecord": {
+      "title": "GraduateRecord",
+      "description": "Data kelulusan dan kelanjutan studi santri kelas 6.",
+      "type": "object",
+      "properties": {
+        "waliKelasUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "nisDemo": { "type": "string", "maxLength": 40 },
+        "namaSantri": { "type": "string", "maxLength": 120 },
+        "rombel": { "type": "string", "enum": ["6A", "6B"] },
+        "tahunLulus": { "type": "string", "maxLength": 24 },
+        "capaianAkhirTahfidz": { "type": "string", "maxLength": 40 },
+        "statusKelulusan": { "type": "string", "enum": ["Lulus", "Proses Sidang"] },
+        "tujuanLanjutan": { "type": "string", "maxLength": 120 },
+        "statusMelanjutkan": { "type": "string", "enum": ["Sudah Diterima", "Proses Pendaftaran", "Belum Terdata"] },
+        "isDemo": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["waliKelasUid", "nisDemo", "namaSantri", "rombel", "tahunLulus", "capaianAkhirTahfidz", "statusKelulusan", "isDemo", "createdAt", "updatedAt"]
+    },
+    "DiplomaRecord": {
+      "title": "DiplomaRecord",
+      "description": "Data berkas ijazah, SKL, dan status pengambilan ijazah santri.",
+      "type": "object",
+      "properties": {
+        "waliKelasUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "nisDemo": { "type": "string", "maxLength": 40 },
+        "namaSantri": { "type": "string", "maxLength": 120 },
+        "rombel": { "type": "string", "enum": ["6A", "6B"] },
+        "nomorIjazahDemo": { "type": "string", "maxLength": 64 },
+        "statusVerifikasi": { "type": "string", "enum": ["Lengkap", "Proses Verifikasi", "Terbit"] },
+        "tanggalTerbit": { "type": "string", "maxLength": 32 },
+        "statusPengambilan": { "type": "string", "enum": ["Belum Diambil", "Sudah Diambil"] },
+        "tanggalAmbil": { "type": "string", "maxLength": 32 },
+        "pengambil": { "type": "string", "maxLength": 120 },
+        "isDemo": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["waliKelasUid", "nisDemo", "namaSantri", "rombel", "nomorIjazahDemo", "statusVerifikasi", "isDemo", "createdAt", "updatedAt"]
+    },
+    "CurriculumReport": {
+      "title": "CurriculumReport",
+      "description": "Metadata laporan bidang kurikulum.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "kode": { "type": "string", "maxLength": 40 },
+        "judul": { "type": "string", "maxLength": 180 },
+        "kategori": { "type": "string", "enum": ["Jurnal", "Absensi", "Penilaian", "Monitoring", "Program", "Kelas 6"] },
+        "periode": { "type": "string", "maxLength": 64 },
+        "format": { "type": "string", "enum": ["PDF", "XLSX"] },
+        "status": { "type": "string", "enum": ["Siap Unduh", "Draf"] },
+        "terakhirDibuat": { "type": "string", "maxLength": 32 },
+        "isDemo": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "kode", "judul", "kategori", "periode", "format", "status", "terakhirDibuat", "isDemo", "createdAt", "updatedAt"]
+    },
+    "CurriculumMeta": {
+      "title": "CurriculumMeta",
+      "description": "Metadata status sinkronisasi demo seed.",
+      "type": "object",
+      "properties": {
+        "seededByUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "seededAt": { "type": "string", "format": "date-time" },
+        "mode": { "type": "string", "enum": ["DEMO"] }
+      },
+      "required": ["seededByUid", "seededAt", "mode"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserAccount" },
+      "description": "Akun pengguna dan peran akses (RBAC)."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserPrivateInfo" },
+      "description": "Data PII pengguna terisolasi (email, telepon)."
+    },
+    "/teachers/{teacherId}": {
+      "schema": { "$ref": "#/entities/Teacher" },
+      "description": "Direktori pendidik dan kelengkapan administrasi guru."
+    },
+    "/students/{studentId}": {
+      "schema": { "$ref": "#/entities/Student" },
+      "description": "Data identitas santri (terlindungi)."
+    },
+    "/classes/{classId}": {
+      "schema": { "$ref": "#/entities/SchoolClass" },
+      "description": "Data rombongan belajar."
+    },
+    "/subjects/{subjectId}": {
+      "schema": { "$ref": "#/entities/Subject" },
+      "description": "Mata pelajaran kurikulum."
+    },
+    "/academic_years/{yearId}": {
+      "schema": { "$ref": "#/entities/AcademicYear" },
+      "description": "Data tahun pelajaran."
+    },
+    "/daily_journals/{journalId}": {
+      "schema": { "$ref": "#/entities/DailyJournal" },
+      "description": "Jurnal harian pembelajaran."
+    },
+    "/attendance_sessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/AttendanceSession" },
+      "description": "Sesi absensi harian per kelas."
+    },
+    "/attendance_records/{recordId}": {
+      "schema": { "$ref": "#/entities/AttendanceRecord" },
+      "description": "Catatan kehadiran individual santri."
+    },
+    "/assessments/{assessmentId}": {
+      "schema": { "$ref": "#/entities/Assessment" },
+      "description": "Daftar instrumen penilaian."
+    },
+    "/grades/{gradeId}": {
+      "schema": { "$ref": "#/entities/GradeRecord" },
+      "description": "Rekap nilai akademik dan tahfidz santri."
+    },
+    "/schedules/{scheduleId}": {
+      "schema": { "$ref": "#/entities/Schedule" },
+      "description": "Jadwal pelajaran mingguan."
+    },
+    "/learning_documents/{docId}": {
+      "schema": { "$ref": "#/entities/LearningDocument" },
+      "description": "Dokumen perangkat pembelajaran."
+    },
+    "/curriculum_programs/{programId}": {
+      "schema": { "$ref": "#/entities/CurriculumProgram" },
+      "description": "Program kerja bidang kurikulum."
+    },
+    "/monitoring_records/{monitoringId}": {
+      "schema": { "$ref": "#/entities/MonitoringRecord" },
+      "description": "Catatan supervisi administrasi guru."
+    },
+    "/learning_modules/{moduleId}": {
+      "schema": { "$ref": "#/entities/LearningModule" },
+      "description": "Database modul ajar."
+    },
+    "/grade6_students/{recordId}": {
+      "schema": { "$ref": "#/entities/Grade6Student" },
+      "description": "Pemantauan khusus kelas 6."
+    },
+    "/us_results/{resultId}": {
+      "schema": { "$ref": "#/entities/UsResult" },
+      "description": "Hasil Ujian Sekolah kelas 6."
+    },
+    "/tka_results/{resultId}": {
+      "schema": { "$ref": "#/entities/TkaResult" },
+      "description": "Hasil TKA / Try Out kelas 6."
+    },
+    "/graduate_records/{graduateId}": {
+      "schema": { "$ref": "#/entities/GraduateRecord" },
+      "description": "Rekap kelulusan santri kelas 6."
+    },
+    "/diploma_records/{diplomaId}": {
+      "schema": { "$ref": "#/entities/DiplomaRecord" },
+      "description": "Administrasi ijazah dan SKL santri kelas 6."
+    },
+    "/reports/{reportId}": {
+      "schema": { "$ref": "#/entities/CurriculumReport" },
+      "description": "Arsip laporan bidang kurikulum."
+    },
+    "/curriculum_meta/{metaId}": {
+      "schema": { "$ref": "#/entities/CurriculumMeta" },
+      "description": "Sentinel status inisialisasi data demo."
+    }
+  }
+}
